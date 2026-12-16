@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caja Diaria</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Caja Diaria</h1>
+    <p>Control de ingresos y egresos de tu comercio</p>
+  </header>
+
+  <main>
+    <section class="resumen" aria-live="polite">
+      <article><span>Ingresos</span><strong id="total-ingresos" class="positivo"></strong></article>
+      <article><span>Egresos</span><strong id="total-egresos" class="negativo"></strong></article>
+      <article><span>Balance</span><strong id="total-balance"></strong></article>
+      <article><span>Efectivo en caja</span><strong id="total-efectivo"></strong></article>
+    </section>
+
+    <section class="panel">
+      <h2 id="titulo-form">Nuevo movimiento</h2>
+      <form id="formulario">
+        <label>Tipo
+          <select id="tipo">
+            <option value="ingreso">Ingreso</option>
+            <option value="egreso">Egreso</option>
+          </select>
+        </label>
+        <label>Concepto
+          <input id="concepto" maxlength="60" required placeholder="Ej: venta mostrador">
+        </label>
+        <label>Monto ($)
+          <input id="monto" type="number" min="0.01" step="0.01" required inputmode="decimal">
+        </label>
+        <label>Medio de pago
+          <select id="medio">
+            <option>Efectivo</option>
+            <option>Débito</option>
+            <option>Crédito</option>
+            <option>Transferencia</option>
+          </select>
+        </label>
+        <label>Fecha
+          <input id="fecha" type="date" required>
+        </label>
+        <p id="error" class="error" role="alert"></p>
+        <button type="submit" id="guardar">Agregar</button>
+        <button type="button" id="cancelar" class="secundario" hidden>Cancelar</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="barra">
+        <h2>Movimientos</h2>
+        <label>Día <input id="filtro" type="date"></label>
+        <button type="button" id="ver-todo" class="secundario">Ver todo</button>
+        <button type="button" id="exportar" class="secundario">Exportar CSV</button>
+      </div>
+      <ul id="lista"></ul>
+      <p id="vacio">No hay movimientos para mostrar.</p>
+    </section>
+  </main>
+
+  <script src="logica.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
