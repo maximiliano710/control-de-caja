@@ -1,6 +1,6 @@
 # Caja Diaria
 
-App web para registrar los ingresos y egresos de un comercio y controlar el efectivo en caja.
+App web para registrar ingresos y egresos de un comercio. HTML, CSS y JavaScript. Incluye esquema SQLite.
 
 ## Funcionalidades
 
