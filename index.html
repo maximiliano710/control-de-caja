@@ -57,13 +57,14 @@
         <h2>Movimientos</h2>
         <label>Día <input id="filtro" type="date"></label>
         <button type="button" id="ver-todo" class="secundario">Ver todo</button>
-        <button type="button" id="exportar" class="secundario">Exportar CSV</button>
+        <button type="button" id="exportar" class="secundario">Exportar Excel</button>
       </div>
       <ul id="lista"></ul>
       <p id="vacio">No hay movimientos para mostrar.</p>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="logica.js"></script>
   <script src="app.js"></script>
 </body>

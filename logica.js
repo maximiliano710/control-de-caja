@@ -22,21 +22,20 @@ function filtrarPorFecha(movimientos, fecha) {
   return fecha ? movimientos.filter((m) => m.fecha === fecha) : movimientos;
 }
 
-function generarCSV(movimientos) {
-  const celda = (valor) => {
-    let texto = String(valor);
-    // Evita que Excel interprete un texto como fórmula.
-    if (/^[=+\-@]/.test(texto)) texto = "'" + texto;
-    return '"' + texto.replace(/"/g, '""') + '"';
-  };
-  const filas = movimientos.map((m) =>
-    [m.fecha, m.tipo, m.concepto, m.medio, (m.centavos / 100).toFixed(2).replace(".", ",")]
-      .map(celda)
-      .join(";")
-  );
-  return ["Fecha;Tipo;Concepto;Medio;Monto", ...filas].join("\r\n");
+// Arma las filas de la planilla. El monto va como número, no como texto.
+function generarFilas(movimientos) {
+  return [
+    ["Fecha", "Tipo", "Concepto", "Medio", "Monto"],
+    ...movimientos.map((m) => [
+      m.fecha.split("-").reverse().join("/"),
+      m.tipo,
+      m.concepto,
+      m.medio,
+      m.centavos / 100,
+    ]),
+  ];
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { aCentavos, calcularResumen, filtrarPorFecha, generarCSV };
+  module.exports = { aCentavos, calcularResumen, filtrarPorFecha, generarFilas };
 }

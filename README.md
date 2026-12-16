@@ -1,25 +1,25 @@
 # Caja Diaria
 
-App web para registrar los ingresos y egresos de un comercio y controlar el efectivo en caja.
-
 **Probala acá:** https://maximiliano710.github.io/control-de-caja/
+
+App web para registrar los ingresos y egresos de un comercio y controlar el efectivo en caja.
 
 ## Funcionalidades
 
 - Alta, edición y baja de movimientos
 - Totales de ingresos, egresos, balance y efectivo en caja
 - Filtro por día
-- Exportación a CSV (compatible con Excel en español)
+- Exportación a Excel (.xlsx)
 - Datos guardados en el navegador (localStorage)
 - Diseño adaptable a celular y modo oscuro
 
 ## Tecnologías
 
-HTML, CSS y JavaScript sin frameworks. Esquema de base de datos en SQLite.
+HTML, CSS y JavaScript sin frameworks. SheetJS para exportar a Excel. Esquema de base de datos en SQLite.
 
 ## Cómo usarla
 
-Descargá el repositorio y abrí `index.html` en el navegador. No requiere instalación.
+Abrí `index.html` en el navegador. No requiere instalación. Para exportar a Excel hace falta conexión a internet.
 
 ## Tests
 

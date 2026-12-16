@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { aCentavos, calcularResumen, filtrarPorFecha, generarCSV } = require("./logica.js");
+const { aCentavos, calcularResumen, filtrarPorFecha, generarFilas } = require("./logica.js");
 
 const datos = [
   { tipo: "ingreso", concepto: "Venta", centavos: 150000, medio: "Efectivo", fecha: "2026-01-10" },
@@ -24,6 +24,6 @@ test("filtra por fecha", () => {
   assert.strictEqual(filtrarPorFecha(datos, "").length, 3);
 });
 
-test("el CSV neutraliza fórmulas", () => {
-  assert.ok(generarCSV(datos).includes(`"'=Proveedor"`));
+test("arma las filas con el monto como número", () => {
+  assert.deepStrictEqual(generarFilas(datos)[1], ["10/01/2026", "ingreso", "Venta", "Efectivo", 1500]);
 });

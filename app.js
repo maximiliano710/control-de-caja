@@ -135,14 +135,18 @@ $("ver-todo").addEventListener("click", () => {
 });
 
 $("exportar").addEventListener("click", () => {
-  const csv = generarCSV(filtrarPorFecha(movimientos, $("filtro").value));
-  // El BOM (\uFEFF) hace que Excel lea bien los acentos.
-  const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
-  const enlace = document.createElement("a");
-  enlace.href = url;
-  enlace.download = "caja.csv";
-  enlace.click();
-  URL.revokeObjectURL(url);
+  if (typeof XLSX === "undefined") {
+    $("error").textContent = "No se pudo cargar el exportador. Revisá tu conexión y recargá la página.";
+    return;
+  }
+  const filas = generarFilas(filtrarPorFecha(movimientos, $("filtro").value));
+  const hoja = XLSX.utils.aoa_to_sheet(filas);
+  hoja["!cols"] = [{ wch: 12 }, { wch: 10 }, { wch: 30 }, { wch: 14 }, { wch: 14 }];
+  // Muestra los montos con separador de miles y dos decimales.
+  for (let i = 1; i < filas.length; i++) hoja["E" + (i + 1)].z = "#,##0.00";
+  const libro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(libro, hoja, "Caja");
+  XLSX.writeFile(libro, "caja.xlsx");
 });
 
 $("fecha").value = hoy();
